@@ -1,0 +1,21 @@
+name: prt-checkout-test
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, labeled]
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: refs/pull/${{ github.event.pull_request.number }}/head
+      - name: Show checked-out content
+        run: |
+          echo "=== marker ==="
+          cat marker.txt || echo "no marker.txt"
+          echo "=== context ==="
+          echo "actor: ${{ github.actor }}"
+          echo "head repo: ${{ github.event.pull_request.head.repo.full_name }}"
+          echo "head sha: ${{ github.event.pull_request.head.sha }}"
